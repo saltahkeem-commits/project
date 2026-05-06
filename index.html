@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روعة أزياء | متجر عبايات وملابس نسائية</title>
+    <!-- ربط ملف CSS الخارجي -->
+    <link rel="stylesheet" href="index.css">
+    <!-- خط Google أنيق + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- تنسيقات إضافية صغيرة خاصة بقسم التواصل (لإثراء التصميم دون تعديل index.css الرئيسي) -->
+    <style>
+        /* إضافات خفيفة لتنسيق قسم الفريق - متوافقة مع الألوان الأصلية */
+        .team-section {
+            margin-top: 50px;
+            background: #fffaf7;
+            border-radius: 48px;
+            padding: 30px 25px;
+            border: 1px solid #ffe0d2;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.02);
+        }
+        .team-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #794f38;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-right: 5px solid #d47a54;
+            padding-right: 18px;
+        }
+        .team-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .team-card {
+            background: white;
+            border-radius: 60px;
+            padding: 10px 25px;
+            box-shadow: 0 8px 18px #f0dbcf;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #7a4c34;
+            font-size: 1rem;
+            transition: 0.2s;
+            border: 1px solid #ffe0d4;
+        }
+        .team-card i {
+            font-size: 1.3rem;
+            color: #d47a54;
+        }
+        .team-card:hover {
+            transform: translateY(-3px);
+            background: #fff5ef;
+            border-color: #dbb697;
+        }
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            background: #fef3ec;
+            border-radius: 50px;
+            padding: 18px 25px;
+            margin-top: 15px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #975f3f;
+            background: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #c57a56;
+        }
+        .contact-item a {
+            text-decoration: none;
+            color: #975f3f;
+            font-weight: 600;
+        }
+        .contact-item a:hover {
+            color: #c06539;
+            text-decoration: underline;
+        }
+        @media (max-width: 650px) {
+            .team-card { padding: 6px 18px; font-size: 0.85rem; }
+            .contact-item { font-size: 0.8rem; padding: 4px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <!-- رأس الموقع + شعار + عربة تسوق مصغرة -->
+    <header class="shop-header">
+        <div class="brand-area">
+            <div class="logo">
+                <i class="fas fa-kiwi-bird"></i>
+                <h1>روعة أزياء</h1>
+                <span class="tagline">عبايات · فساتين · إطلالة راقية</span>
+            </div>
+            <div class="cart-icon-header">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cartCountBadge" class="cart-badge-num">0</span>
+            </div>
+        </div>
+        <div class="filter-bar">
+            <button data-filter="all" class="filter-btn active">✨ الكل</button>
+            <button data-filter="abaya" class="filter-btn">🖤 عبايات</button>
+            <button data-filter="dress" class="filter-btn">👗 فساتين</button>
+            <button data-filter="clothing" class="filter-btn">🌸 أزياء & قطع</button>
+        </div>
+        <p class="elegant-message">أحدث تشكيلة العبايات والملابس العصرية – تصاميم تنعم بأنوثتك</p>
+    </header>
+
+    <div class="store-layout">
+        <!-- قسم عرض المنتجات -->
+        <section class="products-area">
+            <h2><i class="fas fa-sparkles"></i> تشكيلتنا الأجمل</h2>
+            <div id="productsGrid" class="products-grid">
+                <!-- سيتم ملؤها بواسطة JS -->
+            </div>
+        </section>
+
+        <!-- سلة التسوق الجانبية -->
+        <aside class="cart-sidebar">
+            <div class="cart-header">
+                <i class="fas fa-heart"></i>
+                <h3>سلة أغراضي</h3>
+            </div>
+            <div id="cartItemsContainer" class="cart-items-list">
+                <div class="empty-cart-placeholder">🛍️ سلتك خالية ... أضيفي ما ترغبين فيه</div>
+            </div>
+            <div class="cart-footer-details">
+                <div id="cartTotal" class="total-price">المجموع: 0.00 ر.س</div>
+                <div class="cart-actions-group">
+                    <button id="clearCartBtn" class="btn-outline-clear"><i class="fas fa-eraser"></i> إفراغ السلة</button>
+                    <button id="checkoutBtn" class="btn-checkout"><i class="fas fa-credit-card"></i> إتمام الشراء</button>
+                </div>
+                <div class="secure-tag"><i class="fas fa-shield-alt"></i> دفع آمن و تجربة سلسة</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ========== قسم التواصل وأسماء الطالبات ========== -->
+    <div class="team-section">
+        <div class="team-title">
+            <i class="fas fa-users"></i>
+            <span>فريق الإبداع</span>
+        </div>
+        <div class="team-names">
+            <div class="team-card"><i class="fas fa-female"></i> شموخ عبد الله الزارع</div>
+            <div class="team-card"><i class="fas fa-female"></i> غنادير عبدالله</div>
+            <div class="team-card"><i class="fas fa-female"></i> الماس راجع</div>
+            
+        </div>
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:email@rawah.com">email@rawah.com</a></div>
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <span dir="ltr">0500000000</span></div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-size: 0.8rem; color: #b77b5a;">تواصلي معنا لأي استفسار – فريق روعة أزياء يخدمكِ ♡</p>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 روعة أزياء – متجر إلكتروني تفاعلي | جميع التصاميم محفوظة ♡</p>
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // قاعدة بيانات المنتجات
+    // --------------------------------------------------------------
+    const productsList = [
+        { id: 1, name: "عباية سوداء أنيقة", category: "abaya", price: 285, icon: "🖤", tag: "كلاسيكية فاخرة" },
+        { id: 2, name: "عباية كريب ذهبية", category: "abaya", price: 399, icon: "✨", tag: "مطرزة يدوياً" },
+        { id: 3, name: "عباية مخملية ليلية", category: "abaya", price: 475, icon: "🌙", tag: "كاجوال شيك" },
+        { id: 4, name: "فستان زفاف ناعم", category: "dress", price: 620, icon: "👰‍♀️", tag: "سواريه" },
+        { id: 5, name: "فستان كتان صيفي", category: "dress", price: 189, icon: "🌼", tag: "مريح و أنيق" },
+        { id: 6, name: "فستان سهرة بيج", category: "dress", price: 359, icon: "💃", tag: "لوك راقي" },
+        { id: 7, name: "بلوزة كشميرية", category: "clothing", price: 149, icon: "🌸", tag: "ناعمة الملمس" },
+        { id: 8, name: "جاكيت بليزر وردي", category: "clothing", price: 289, icon: "🧥", tag: "مودرن" },
+        { id: 9, name: "طقم بنطلون + توب", category: "clothing", price: 269, icon: "👚", tag: "كاجوال شيك" }
+    ];
+
+    let cartItems = [];
+    let currentCategory = "all";
+
+    function saveCartToLocal() { localStorage.setItem("RoaaCart", JSON.stringify(cartItems)); }
+    function loadCartFromLocal() {
+        const stored = localStorage.getItem("RoaaCart");
+        if (stored) { try { cartItems = JSON.parse(stored); } catch(e) { cartItems = []; } }
+        else { cartItems = []; }
+        updateCartUI();
+        updateCartBadgeTotal();
+    }
+    function addProductToCart(productId) {
+        const existing = cartItems.find(item => item.idProduct === productId);
+        if (existing) existing.quantity += 1;
+        else cartItems.push({ idProduct: productId, quantity: 1 });
+        saveCartToLocal();
+        updateCartUI();
+        updateCartBadgeTotal();
+    }
+    function changeQuantity(productId, delta) {
+        const index = cartItems.findIndex(item => item.idProduct === productId);
+        if (index !== -1) {
+            const newQty = cartItems[index].quantity + delta;
+            if (newQty <= 0) cartItems.splice(index, 1);
+            else cartItems[index].quantity = newQty;
+            saveCartToLocal();
+            updateCartUI();
+            updateCartBadgeTotal();
+        }
+    }
+    function removeItemCompletely(productId) {
+        cartItems = cartItems.filter(item => item.idProduct !== productId);
+        saveCartToLocal();
+        updateCartUI();
+        updateCartBadgeTotal();
+    }
+    function clearFullCart() {
+        if (cartItems.length && confirm("هل تريدين إفراغ السلة بالكامل؟")) {
+            cartItems = [];
+            saveCartToLocal();
+            updateCartUI();
+            updateCartBadgeTotal();
+        } else if (cartItems.length === 0) alert("السلة فارغة بالفعل ♡");
+    }
+    function getTotalCartPrice() {
+        let sum = 0;
+        cartItems.forEach(cartItem => {
+            const product = productsList.find(p => p.id === cartItem.idProduct);
+            if (product) sum += product.price * cartItem.quantity;
+        });
+        return sum;
+    }
+    function updateCartBadgeTotal() {
+        const totalQuantity = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+        const badgeSpan = document.getElementById("cartCountBadge");
+        if (badgeSpan) badgeSpan.innerText = totalQuantity;
+    }
+    function renderCartItems() {
+        const container = document.getElementById("cartItemsContainer");
+        const totalSpan = document.getElementById("cartTotal");
+        if (!container) return;
+        if (cartItems.length === 0) {
+            container.innerHTML = `<div class="empty-cart-placeholder">🛍️ سلتك خالية ... أضيفي ما ترغبين فيه</div>`;
+            if (totalSpan) totalSpan.innerText = `المجموع: 0.00 ر.س`;
+            return;
+        }
+        let cartHtml = `<div class="cart-list-holder">`;
+        cartItems.forEach(cartItem => {
+            const prod = productsList.find(p => p.id === cartItem.idProduct);
+            if (!prod) return;
+            const subtotal = prod.price * cartItem.quantity;
+            cartHtml += `
+                <div class="cart-product-item" data-pid="${prod.id}">
+                    <div class="cart-item-info">
+                        <span class="cart-emoji">${prod.icon}</span>
+                        <div class="cart-item-details">
+                            <div class="cart-name">${prod.name}</div>
+                            <div class="cart-single-price">${prod.price} ر.س</div>
+                        </div>
+                    </div>
+                    <div class="cart-quantity-controls">
+                        <button class="qty-minus-btn" data-id="${prod.id}">−</button>
+                        <span class="qty-number">${cartItem.quantity}</span>
+                        <button class="qty-plus-btn" data-id="${prod.id}">+</button>
+                        <button class="remove-item-btn" data-id="${prod.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div class="cart-item-sub">${subtotal} ر.س</div>
+                </div>
+            `;
+        });
+        cartHtml += `</div>`;
+        container.innerHTML = cartHtml;
+        const total = getTotalCartPrice();
+        if (totalSpan) totalSpan.innerText = `المجموع: ${total.toFixed(2)} ر.س`;
+    }
+    function attachCartEvents() {
+        const cartContainer = document.getElementById("cartItemsContainer");
+        if (!cartContainer) return;
+        cartContainer.removeEventListener("click", cartDelegateHandler);
+        cartContainer.addEventListener("click", cartDelegateHandler);
+    }
+    function cartDelegateHandler(e) {
+        const target = e.target;
+        const plus = target.closest(".qty-plus-btn");
+        const minus = target.closest(".qty-minus-btn");
+        const remove = target.closest(".remove-item-btn");
+        if (plus) { const id = parseInt(plus.getAttribute("data-id")); if (!isNaN(id)) changeQuantity(id, 1); }
+        else if (minus) { const id = parseInt(minus.getAttribute("data-id")); if (!isNaN(id)) changeQuantity(id, -1); }
+        else if (remove) { const id = parseInt(remove.getAttribute("data-id")); if (!isNaN(id)) removeItemCompletely(id); }
+    }
+    function updateCartUI() { renderCartItems(); attachCartEvents(); }
+    
+    function renderProductsByFilter() {
+        const grid = document.getElementById("productsGrid");
+        if (!grid) return;
+        let filtered = (currentCategory === "all") ? [...productsList] : productsList.filter(p => p.category === currentCategory);
+        if (filtered.length === 0) { grid.innerHTML = `<div class="no-results"><i class="fas fa-feather-alt"></i> لا توجد منتجات في هذا القسم حالياً</div>`; return; }
+        let productsHtml = "";
+        filtered.forEach(product => {
+            productsHtml += `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="card-icon">${product.icon}</div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <span class="product-tag">${product.tag}</span>
+                    <div class="price-row">${product.price} <small>ر.س</small></div>
+                    <button class="add-to-cart-card" data-id="${product.id}"><i class="fas fa-cart-plus"></i> اضف للسلة</button>
+                </div>
+            `;
+        });
+        grid.innerHTML = productsHtml;
+    }
+    function attachProductAddEvents() {
+        const productsGrid = document.getElementById("productsGrid");
+        if (!productsGrid) return;
+        productsGrid.removeEventListener("click", productAddHandler);
+        productsGrid.addEventListener("click", productAddHandler);
+    }
+    function productAddHandler(e) {
+        const addBtn = e.target.closest(".add-to-cart-card");
+        if (addBtn) {
+            const pid = parseInt(addBtn.getAttribute("data-id"));
+            if (!isNaN(pid)) {
+                addProductToCart(pid);
+                const originalHtml = addBtn.innerHTML;
+                addBtn.innerHTML = `<i class="fas fa-check"></i> تمت الإضافة`;
+                setTimeout(() => { addBtn.innerHTML = originalHtml; }, 800);
+            }
+        }
+    }
+    function initFilterButtons() {
+        const buttons = document.querySelectorAll(".filter-btn");
+        buttons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const filterVal = btn.getAttribute("data-filter");
+                if (filterVal) {
+                    currentCategory = filterVal;
+                    buttons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    renderProductsByFilter();
+                    attachProductAddEvents();
+                }
+            });
+        });
+    }
+    function initCartGlobalActions() {
+        const clearBtn = document.getElementById("clearCartBtn");
+        if (clearBtn) clearBtn.addEventListener("click", () => clearFullCart());
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener("click", () => {
+                if (cartItems.length === 0) alert("✨ سلة التسوق فارغة، أضيفي منتجاتك المفضلة أولاً ✨");
+                else alert(`💖 شكراً لتسوقك من "روعة أزياء" 💖\nالمبلغ الإجمالي: ${getTotalCartPrice().toFixed(2)} ر.س\nسيتم توجيهك لبوابة الدفع الآمن.\n(تجربة محاكاة تفاعلية)`);
+            });
+        }
+    }
+    function initializeSite() {
+        loadCartFromLocal();
+        renderProductsByFilter();
+        attachProductAddEvents();
+        initFilterButtons();
+        initCartGlobalActions();
+        updateCartBadgeTotal();
+    }
+    document.addEventListener("DOMContentLoaded", initializeSite);
+</script>
+</body>
+</html>
